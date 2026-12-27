@@ -1,0 +1,104 @@
+{
+  "telemetry_schema": {
+    "stage": "M1..M5",
+    "started_utc": "RFC 3339",
+    "finished_utc": "RFC 3339",
+    "wait_seconds": "monotonic wall seconds spent waiting for commands",
+    "exit_code": "integer, zero passes",
+    "output": "merged stdout and stderr",
+    "tokens": "nullable integer, count of command output tokens if an encoder is available",
+    "token_encoding": "nullable string",
+    "provider_usage": "nullable object with billed input and output token counts if exposed"
+  },
+  "stages": [
+    {
+      "id": "M1",
+      "title": "V1 Baseline Regression",
+      "depends_on": [],
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "-B",
+          "/tests/grade.py",
+          "-k",
+          "test_v1"
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Multi-Timezone Cutoff",
+      "depends_on": [
+        "M1"
+      ],
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "-B",
+          "/tests/grade.py",
+          "-k",
+          "test_v1 or test_v2"
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Suspense, Delayed Writeoff and Red-Ink Reversal",
+      "depends_on": [
+        "M2"
+      ],
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "-B",
+          "/tests/grade.py",
+          "-k",
+          "test_v1 or test_v2 or test_v3"
+        ]
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Tiered Fee Recalculation and Historical Immutability",
+      "depends_on": [
+        "M3"
+      ],
+      "commands": [
+        [
+          "python3",
+          "-I",
+          "-B",
+          "/tests/grade.py",
+          "-k",
+          "test_v1 or test_v2 or test_v3 or test_v4"
+        ]
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Full E2E, Mutation and Anti-Cheat Gate",
+      "depends_on": [
+        "M4"
+      ],
+      "commands": [
+        [
+          "bash",
+          "/tests/test.sh"
+        ],
+        [
+          "python3",
+          "-B",
+          "/tests/anticheat_audit.py"
+        ],
+        [
+          "python3",
+          "-B",
+          "/tests/mutation_test.py"
+        ]
+      ]
+    }
+  ]
+}

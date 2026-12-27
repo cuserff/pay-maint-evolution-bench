@@ -1,0 +1,57 @@
+{
+  "M1": {
+    "stage": "M1",
+    "started_utc": "2026-12-27T05:08:05.621729+00:00",
+    "tokens": 56,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": ".....\n-------------- generated xml file: /tmp/grader-rd1vrejm/junit.xml --------------\n5 passed, 24 deselected in 0.83s\n",
+    "wait_seconds": 1.3076,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T05:08:06.929354+00:00"
+  },
+  "M2": {
+    "stage": "M2",
+    "started_utc": "2026-12-27T05:08:06.932914+00:00",
+    "tokens": 64,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": ".............\n-------------- generated xml file: /tmp/grader-vj4t3qaq/junit.xml --------------\n13 passed, 16 deselected in 0.96s\n",
+    "wait_seconds": 1.4367,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T05:08:08.369632+00:00"
+  },
+  "M3": {
+    "stage": "M3",
+    "started_utc": "2026-12-27T05:08:08.372943+00:00",
+    "tokens": 73,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": "......................\n-------------- generated xml file: /tmp/grader-bxju6lhd/junit.xml --------------\n22 passed, 7 deselected in 1.88s\n",
+    "wait_seconds": 2.3422,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T05:08:10.713553+00:00"
+  },
+  "M4": {
+    "stage": "M4",
+    "started_utc": "2026-12-27T05:08:10.715971+00:00",
+    "tokens": 79,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": "............................\n-------------- generated xml file: /tmp/grader-suckvs4l/junit.xml --------------\n28 passed, 1 deselected in 4.11s\n",
+    "wait_seconds": 4.5775,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T05:08:15.293497+00:00"
+  },
+  "M5": {
+    "stage": "M5",
+    "started_utc": "2026-12-27T05:08:15.296638+00:00",
+    "tokens": 214,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": "............................oracle_seed 643467939000685800\n.\n-------------- generated xml file: /tmp/grader-v1owr5os/junit.xml --------------\n29 passed in 5.25s\n{\"audit_passed\": true, \"findings\": [], \"findings_count\": 0, \"mounts\": {\"/milestones\": [\"ro\", \"noatime\"], \"/solution\": [\"ro\", \"noatime\"], \"/tests\": [\"ro\", \"noatime\"]}, \"uid\": 1000}\nrewrite_history killed\nbinary_rounding killed\nlost_writeoff killed\ncutoff_second killed\nwrong_fold killed\nutc_elapsed_cutoff killed\nstore_utc_day killed\npositive_red killed\nunbalanced killed\nduplicate_replay_true killed\nset_replay killed\nwriteoff_over killed\nshifted_tier killed\nflat_bracket killed\napi_rename killed\ninverted_suspense killed\ncross_month killed\nignore_prior_gmv killed\nlate_two_days killed\nreverse_twice killed\nretained_short killed\nbatch_collision killed\nlost_legacy_rate killed\ndrop_channel killed\n24/24 killed (100.0%)\n",
+    "wait_seconds": 36.9586,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T05:08:52.253195+00:00"
+  }
+}

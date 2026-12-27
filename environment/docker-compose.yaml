@@ -1,0 +1,8 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${HARBOR_TASK_DOCKER_IMAGE_NAME:-pay-maint-bench:v1}
+    command: ["sleep", "infinity"]
+    working_dir: /app

@@ -1,0 +1,283 @@
+{
+  "started_utc": "2026-12-27T05:07:33.481751+00:00",
+  "finished_utc": "2026-12-27T05:08:05.036146+00:00",
+  "control": {
+    "started_utc": "2026-12-27T05:07:33.481794+00:00",
+    "finished_utc": "2026-12-27T05:07:39.461667+00:00",
+    "wait_seconds": 5.9799,
+    "status": "passed",
+    "exit_code": 0,
+    "output": ".............................                                            [100%]\n29 passed in 5.52s\n"
+  },
+  "total": 24,
+  "killed": 24,
+  "kill_rate": 1.0,
+  "threshold": 0.9,
+  "passed": true,
+  "mutants": [
+    {
+      "id": "rewrite_history",
+      "module": "reconciler",
+      "test": "test_v4_history",
+      "started_utc": "2026-12-27T05:07:39.464835+00:00",
+      "finished_utc": "2026-12-27T05:07:40.558255+00:00",
+      "wait_seconds": 1.0961,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v4_history ________________________________\n/tests/test_outputs.py:327: in test_v4_history\n    assert db.close(\"m\", first + i * ONE, 4) == json.loads(before[i][3])\nworkspace/reconciler.py:96: in close\n    self.check_open(db, merchant, day)\nworkspace/ledger.py:81: in check_open\n    raise ValueError(\"period closed\")\nE   ValueError: period closed\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_history - ValueError: period closed\n1 failed, 28 deselected in 0.66s\n"
+    },
+    {
+      "id": "binary_rounding",
+      "module": "fee_calc",
+      "test": "test_v4_exact",
+      "started_utc": "2026-12-27T05:07:40.560417+00:00",
+      "finished_utc": "2026-12-27T05:07:41.529638+00:00",
+      "wait_seconds": 0.9692,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v4_exact _________________________________\n/tests/test_outputs.py:286: in test_v4_exact\n    assert fee(n) == expected_fee(n)\nE   assert 250000000002149 == 250000000002148\nE    +  where 250000000002149 = fee(99999999999999394)\nE    +  and   250000000002148 = expected_fee(99999999999999394)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_exact - assert 250000000002149 ==...\n1 failed, 28 deselected in 0.54s\n"
+    },
+    {
+      "id": "lost_writeoff",
+      "module": "reconciler",
+      "test": "test_v3_delayed",
+      "started_utc": "2026-12-27T05:07:41.531692+00:00",
+      "finished_utc": "2026-12-27T05:07:42.794532+00:00",
+      "wait_seconds": 1.2628,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n_____________________________ test_v3_delayed[400] _____________________________\n/tests/test_outputs.py:170: in test_v3_delayed\n    assert current[\"received\"] == current[\"difference\"] == max(0, amount - 1200)\nE   assert 400 == 0\nE    +  where 0 = max(0, (400 - 1200))\n____________________________ test_v3_delayed[1200] _____________________________\n/tests/test_outputs.py:170: in test_v3_delayed\n    assert current[\"received\"] == current[\"difference\"] == max(0, amount - 1200)\nE   assert 1200 == 0\nE    +  where 0 = max(0, (1200 - 1200))\n____________________________ test_v3_delayed[1222] _____________________________\n/tests/test_outputs.py:170: in test_v3_delayed\n    assert current[\"received\"] == current[\"difference\"] == max(0, amount - 1200)\nE   assert 1222 == 22\nE    +  where 22 = max(0, (1222 - 1200))\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_delayed[400] - assert 400 == 0\nFAILED ../../tests/test_outputs.py::test_v3_delayed[1200] - assert 1200 == 0\nFAILED ../../tests/test_outputs.py::test_v3_delayed[1222] - assert 1222 == 22\n3 failed, 26 deselected in 0.81s\n"
+    },
+    {
+      "id": "cutoff_second",
+      "module": "cutoff",
+      "test": "test_v2_edges",
+      "started_utc": "2026-12-27T05:07:42.796547+00:00",
+      "finished_utc": "2026-12-27T05:07:43.933590+00:00",
+      "wait_seconds": 1.137,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "FFFFFFF                                                                  [100%]\n=================================== FAILURES ===================================\n_____________ test_v2_edges[Asia/Shanghai-0-2026-02-28T16:00:00Z] ______________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 2, 28) == datetime.date(2026, 3, 1)\nE    +  where datetime.date(2026, 2, 28) = business_day((datetime.datetime(2026, 2, 28, 16, 0, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='Asia/Shanghai', cutoff=0))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n____________ test_v2_edges[Asia/Kathmandu-310-2026-01-01T23:25:00Z] ____________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 1, 1) == datetime.date(2026, 1, 2)\nE    +  where datetime.date(2026, 1, 1) = business_day((datetime.datetime(2026, 1, 1, 23, 25, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='Asia/Kathmandu', cutoff=310))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n___________ test_v2_edges[America/New_York-150-2026-03-08T07:30:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 3, 7) == datetime.date(2026, 3, 8)\nE    +  where datetime.date(2026, 3, 7) = business_day((datetime.datetime(2026, 3, 8, 7, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=150))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n___________ test_v2_edges[America/New_York-200-2026-03-08T07:20:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 3, 7) == datetime.date(2026, 3, 8)\nE    +  where datetime.date(2026, 3, 7) = business_day((datetime.datetime(2026, 3, 8, 7, 20, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=200))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n___________ test_v2_edges[America/New_York-90-2026-11-01T05:30:00Z] ____________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 10, 31) == datetime.date(2026, 11, 1)\nE    +  where datetime.date(2026, 10, 31) = business_day((datetime.datetime(2026, 11, 1, 5, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=90))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n___________ test_v2_edges[America/New_York-150-2026-11-01T07:30:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 10, 31) == datetime.date(2026, 11, 1)\nE    +  where datetime.date(2026, 10, 31) = business_day((datetime.datetime(2026, 11, 1, 7, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=150))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n_____________ test_v2_edges[Europe/London-0-2026-07-01T23:00:00Z] ______________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 7, 1) == datetime.date(2026, 7, 2)\nE    +  where datetime.date(2026, 7, 1) = business_day((datetime.datetime(2026, 7, 1, 23, 0, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='Europe/London', cutoff=0))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v2_edges[Asia/Shanghai-0-2026-02-28T16:00:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[Asia/Kathmandu-310-2026-01-01T23:25:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-150-2026-03-08T07:30:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-200-2026-03-08T07:20:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-90-2026-11-01T05:30:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-150-2026-11-01T07:30:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[Europe/London-0-2026-07-01T23:00:00Z]\n7 failed, 22 deselected in 0.70s\n"
+    },
+    {
+      "id": "wrong_fold",
+      "module": "cutoff",
+      "test": "test_v2_edges",
+      "started_utc": "2026-12-27T05:07:43.935639+00:00",
+      "finished_utc": "2026-12-27T05:07:44.912028+00:00",
+      "wait_seconds": 0.9764,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "..F.F..                                                                  [100%]\n=================================== FAILURES ===================================\n___________ test_v2_edges[America/New_York-150-2026-03-08T07:30:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 3, 8) == datetime.date(2026, 3, 7)\nE    +  where datetime.date(2026, 3, 8) = business_day((datetime.datetime(2026, 3, 8, 7, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=-1, seconds=86399)), Merchant(merchant='m', zone='America/New_York', cutoff=150))\nE    +    where datetime.timedelta(days=-1, seconds=86399) = timedelta(seconds=-1)\n___________ test_v2_edges[America/New_York-90-2026-11-01T05:30:00Z] ____________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 10, 31) == datetime.date(2026, 11, 1)\nE    +  where datetime.date(2026, 10, 31) = business_day((datetime.datetime(2026, 11, 1, 5, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=90))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-150-2026-03-08T07:30:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-90-2026-11-01T05:30:00Z]\n2 failed, 5 passed, 22 deselected in 0.56s\n"
+    },
+    {
+      "id": "utc_elapsed_cutoff",
+      "module": "cutoff",
+      "test": "test_v2_edges",
+      "started_utc": "2026-12-27T05:07:44.914052+00:00",
+      "finished_utc": "2026-12-27T05:07:45.872810+00:00",
+      "wait_seconds": 0.9588,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "...F.F.                                                                  [100%]\n=================================== FAILURES ===================================\n___________ test_v2_edges[America/New_York-200-2026-03-08T07:20:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 3, 7) == datetime.date(2026, 3, 8)\nE    +  where datetime.date(2026, 3, 7) = business_day((datetime.datetime(2026, 3, 8, 7, 20, tzinfo=datetime.timezone.utc) + datetime.timedelta(0)), Merchant(merchant='m', zone='America/New_York', cutoff=200))\nE    +    where datetime.timedelta(0) = timedelta(seconds=0)\n___________ test_v2_edges[America/New_York-150-2026-11-01T07:30:00Z] ___________\n/tests/test_outputs.py:117: in test_v2_edges\n    assert business_day(at + timedelta(seconds=delta), merchant) == (day - ONE if delta < 0 else day)\nE   AssertionError: assert datetime.date(2026, 11, 1) == datetime.date(2026, 10, 31)\nE    +  where datetime.date(2026, 11, 1) = business_day((datetime.datetime(2026, 11, 1, 7, 30, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=-1, seconds=86399)), Merchant(merchant='m', zone='America/New_York', cutoff=150))\nE    +    where datetime.timedelta(days=-1, seconds=86399) = timedelta(seconds=-1)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-200-2026-03-08T07:20:00Z]\nFAILED ../../tests/test_outputs.py::test_v2_edges[America/New_York-150-2026-11-01T07:30:00Z]\n2 failed, 5 passed, 22 deselected in 0.54s\n"
+    },
+    {
+      "id": "store_utc_day",
+      "module": "ledger",
+      "test": "test_v2_fold_and_ownership",
+      "started_utc": "2026-12-27T05:07:45.874869+00:00",
+      "finished_utc": "2026-12-27T05:07:46.940491+00:00",
+      "wait_seconds": 1.0656,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________ test_v2_fold_and_ownership __________________________\n/tests/test_outputs.py:133: in test_v2_fold_and_ownership\n    assert snap[\"gross\"] == 71 and snap[\"received\"] == 71 and snap[\"difference\"] == 0\nE   assert (0 == 71)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v2_fold_and_ownership - assert (0 ==...\n1 failed, 28 deselected in 0.64s\n"
+    },
+    {
+      "id": "positive_red",
+      "module": "reconciler",
+      "test": "test_v3_reverse",
+      "started_utc": "2026-12-27T05:07:46.942336+00:00",
+      "finished_utc": "2026-12-27T05:07:47.982904+00:00",
+      "wait_seconds": 1.0406,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_reverse ________________________________\n/tests/test_outputs.py:230: in test_v3_reverse\n    check_pair(reopened.journal(\"m\")[2:], cid, \"RED\", \"clearing\", \"suspense\", -1200)\n/tests/test_outputs.py:138: in check_pair\n    assert rows == [\nE   AssertionError: assert [{'account': ...bit': 0, ...}] == [{'account': ...bit': 0, ...}]\nE     \nE     At index 0 diff: {'case_id': 1, 'event': 'RED', 'account': 'clearing', 'debit': 1200, 'credit': 0} != {'case_id': 1, 'event': 'RED', 'account': 'clearing', 'debit': -1200, 'credit': 0}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_reverse - AssertionError: assert ...\n1 failed, 28 deselected in 0.62s\n"
+    },
+    {
+      "id": "unbalanced",
+      "module": "reconciler",
+      "test": "test_v3_suspense",
+      "started_utc": "2026-12-27T05:07:47.984780+00:00",
+      "finished_utc": "2026-12-27T05:07:49.013457+00:00",
+      "wait_seconds": 1.0287,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_suspense _______________________________\n/tests/test_outputs.py:161: in test_v3_suspense\n    check_pair([j for j in journal if j[\"case_id\"] == cid], cid, \"OPEN\", *accounts, 100)\n/tests/test_outputs.py:138: in check_pair\n    assert rows == [\nE   AssertionError: assert [{'account': ...bit': 0, ...}] == [{'account': ...bit': 0, ...}]\nE     \nE     At index 1 diff: {'case_id': 1, 'event': 'OPEN', 'account': 'clearing', 'debit': 0, 'credit': 101} != {'case_id': 1, 'event': 'OPEN', 'account': 'clearing', 'debit': 0, 'credit': 100}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_suspense - AssertionError: assert...\n1 failed, 28 deselected in 0.61s\n"
+    },
+    {
+      "id": "duplicate_replay_true",
+      "module": "ledger",
+      "test": "test_v3_race",
+      "started_utc": "2026-12-27T05:07:49.015588+00:00",
+      "finished_utc": "2026-12-27T05:07:50.050338+00:00",
+      "wait_seconds": 1.0347,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_v3_race _________________________________\n/tests/test_outputs.py:259: in test_v3_race\n    assert results.count(True) == 1 and results.count(False) == 31\nE   assert (32 == 1)\nE    +  where 32 = <built-in method count of list object at 0x784c3f2d0400>(True)\nE    +    where <built-in method count of list object at 0x784c3f2d0400> = [True, True, True, True, True, True, ...].count\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_race - assert (32 == 1)\n1 failed, 28 deselected in 0.62s\n"
+    },
+    {
+      "id": "set_replay",
+      "module": "ledger",
+      "test": "test_v3_atomic",
+      "started_utc": "2026-12-27T05:07:50.052066+00:00",
+      "finished_utc": "2026-12-27T05:07:51.083256+00:00",
+      "wait_seconds": 1.0312,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v3_atomic ________________________________\n/tests/test_outputs.py:239: in test_v3_atomic\n    with pytest.raises(ValueError):\nE   Failed: DID NOT RAISE <class 'ValueError'>\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_atomic - Failed: DID NOT RAISE <c...\n1 failed, 28 deselected in 0.60s\n"
+    },
+    {
+      "id": "writeoff_over",
+      "module": "reconciler",
+      "test": "test_v3_over_not_written_off",
+      "started_utc": "2026-12-27T05:07:51.085260+00:00",
+      "finished_utc": "2026-12-27T05:07:52.123215+00:00",
+      "wait_seconds": 1.038,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_v3_over_not_written_off _________________________\n/tests/test_outputs.py:194: in test_v3_over_not_written_off\n    assert s2[\"received\"] == 500 and s2[\"difference\"] == 500\nE   assert (0 == 500)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_over_not_written_off - assert (0 ...\n1 failed, 28 deselected in 0.61s\n"
+    },
+    {
+      "id": "shifted_tier",
+      "module": "fee_calc",
+      "test": "test_v4_tiers",
+      "started_utc": "2026-12-27T05:07:52.124930+00:00",
+      "finished_utc": "2026-12-27T05:07:53.067196+00:00",
+      "wait_seconds": 0.9423,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v4_tiers _________________________________\n/tests/test_outputs.py:275: in test_v4_tiers\n    assert fee(n) == expected_fee(n)\nE   assert 3400 == 3401\nE    +  where 3400 = fee(500200)\nE    +  and   3401 = expected_fee(500200)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_tiers - assert 3400 == 3401\n1 failed, 28 deselected in 0.52s\n"
+    },
+    {
+      "id": "flat_bracket",
+      "module": "fee_calc",
+      "test": "test_v4_tiers",
+      "started_utc": "2026-12-27T05:07:53.069080+00:00",
+      "finished_utc": "2026-12-27T05:07:54.024682+00:00",
+      "wait_seconds": 0.9556,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v4_tiers _________________________________\n/tests/test_outputs.py:275: in test_v4_tiers\n    assert fee(n) == expected_fee(n)\nE   assert 600 == 1000\nE    +  where 600 = fee(100001)\nE    +  and   1000 = expected_fee(100001)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_tiers - assert 600 == 1000\n1 failed, 28 deselected in 0.52s\n"
+    },
+    {
+      "id": "api_rename",
+      "module": "api",
+      "test": "test_v1_contract",
+      "started_utc": "2026-12-27T05:07:54.026662+00:00",
+      "finished_utc": "2026-12-27T05:07:55.065264+00:00",
+      "wait_seconds": 1.0386,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v1_contract _______________________________\n/tests/test_outputs.py:86: in test_v1_contract\n    assert c.post(\"/v1/entries\", json=body).json() == {\"day\": str(D)}\nE   AssertionError: assert {'date': '2026-01-30'} == {'day': '2026-01-30'}\nE     \nE     Left contains 1 more item:\nE     {'date': '2026-01-30'}\nE     Right contains 1 more item:\nE     {'day': '2026-01-30'}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v1_contract - AssertionError: assert...\n1 failed, 28 deselected in 0.62s\n"
+    },
+    {
+      "id": "inverted_suspense",
+      "module": "reconciler",
+      "test": "test_v3_suspense",
+      "started_utc": "2026-12-27T05:07:55.067316+00:00",
+      "finished_utc": "2026-12-27T05:07:56.083936+00:00",
+      "wait_seconds": 1.0166,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_suspense _______________________________\n/tests/test_outputs.py:157: in test_v3_suspense\n    assert cid > 0 and case == dict(id=cid, merchant=\"m\", channel=case[\"channel\"],\nE   AssertionError: assert (1 > 0 and {'amount': 10... 'id': 1, ...} == {'amount': 10... 'id': 1, ...}\nE     \nE     Omitting 8 identical items, use -vv to show\nE     Differing items:\nE     {'kind': 'OVER'} != {'kind': 'SHORT'}\nE     Use -v to get more diff)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_suspense - AssertionError: assert...\n1 failed, 28 deselected in 0.60s\n"
+    },
+    {
+      "id": "cross_month",
+      "module": "reconciler",
+      "test": "test_v4_months",
+      "started_utc": "2026-12-27T05:07:56.085837+00:00",
+      "finished_utc": "2026-12-27T05:07:57.216757+00:00",
+      "wait_seconds": 1.1309,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v4_months ________________________________\n/tests/test_outputs.py:347: in test_v4_months\n    assert db.close(merchant, D + i * ONE, 4)[\"fee\"] == value\nE   assert 1251 == 3401\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_months - assert 1251 == 3401\n1 failed, 28 deselected in 0.72s\n"
+    },
+    {
+      "id": "ignore_prior_gmv",
+      "module": "fee_calc",
+      "test": "test_v4_history",
+      "started_utc": "2026-12-27T05:07:57.218936+00:00",
+      "finished_utc": "2026-12-27T05:07:58.317364+00:00",
+      "wait_seconds": 1.0984,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v4_history ________________________________\n/tests/test_outputs.py:325: in test_v4_history\n    assert db.reprice(\"m\", \"2026-01\") == {str(D): 1, str(D + ONE): 0}\nE   AssertionError: assert {'2026-01-30'...026-01-31': 2} == {'2026-01-30'...026-01-31': 0}\nE     \nE     Differing items:\nE     {'2026-01-30': 2} != {'2026-01-30': 1}\nE     {'2026-01-31': 2} != {'2026-01-31': 0}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v4_history - AssertionError: assert ...\n1 failed, 28 deselected in 0.66s\n"
+    },
+    {
+      "id": "late_two_days",
+      "module": "reconciler",
+      "test": "test_v3_no_leak",
+      "started_utc": "2026-12-27T05:07:58.319333+00:00",
+      "finished_utc": "2026-12-27T05:07:59.412811+00:00",
+      "wait_seconds": 1.0935,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_no_leak ________________________________\n/tests/test_outputs.py:210: in test_v3_no_leak\n    assert db.close(\"m\", D + 2 * ONE, 3)[\"received\"] == 1200\nE   assert 0 == 1200\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_no_leak - assert 0 == 1200\n1 failed, 28 deselected in 0.65s\n"
+    },
+    {
+      "id": "reverse_twice",
+      "module": "reconciler",
+      "test": "test_v3_reverse",
+      "started_utc": "2026-12-27T05:07:59.414588+00:00",
+      "finished_utc": "2026-12-27T05:08:00.448371+00:00",
+      "wait_seconds": 1.0338,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_reverse ________________________________\n/tests/test_outputs.py:225: in test_v3_reverse\n    with pytest.raises(ValueError):\nE   Failed: DID NOT RAISE <class 'ValueError'>\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_reverse - Failed: DID NOT RAISE <...\n1 failed, 28 deselected in 0.62s\n"
+    },
+    {
+      "id": "retained_short",
+      "module": "reconciler",
+      "test": "test_v3_delayed",
+      "started_utc": "2026-12-27T05:08:00.450486+00:00",
+      "finished_utc": "2026-12-27T05:08:01.698793+00:00",
+      "wait_seconds": 1.2483,
+      "status": "killed",
+      "exit_code": 1,
+      "output": ".FF                                                                      [100%]\n=================================== FAILURES ===================================\n____________________________ test_v3_delayed[1200] _____________________________\n/tests/test_outputs.py:176: in test_v3_delayed\n    assert c[\"status\"] == (\"OPEN\" if amount < 1200 else \"WRITTEN_OFF\")\nE   AssertionError: assert 'OPEN' == 'WRITTEN_OFF'\nE     \nE     - WRITTEN_OFF\nE     + OPEN\n____________________________ test_v3_delayed[1222] _____________________________\n/tests/test_outputs.py:176: in test_v3_delayed\n    assert c[\"status\"] == (\"OPEN\" if amount < 1200 else \"WRITTEN_OFF\")\nE   AssertionError: assert 'OPEN' == 'WRITTEN_OFF'\nE     \nE     - WRITTEN_OFF\nE     + OPEN\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_delayed[1200] - AssertionError: a...\nFAILED ../../tests/test_outputs.py::test_v3_delayed[1222] - AssertionError: a...\n2 failed, 1 passed, 26 deselected in 0.83s\n"
+    },
+    {
+      "id": "batch_collision",
+      "module": "ledger",
+      "test": "test_v3_atomic",
+      "started_utc": "2026-12-27T05:08:01.700564+00:00",
+      "finished_utc": "2026-12-27T05:08:02.763134+00:00",
+      "wait_seconds": 1.0626,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v3_atomic ________________________________\n/tests/test_outputs.py:246: in test_v3_atomic\n    with pytest.raises(ValueError):\nE   Failed: DID NOT RAISE <class 'ValueError'>\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_atomic - Failed: DID NOT RAISE <c...\n1 failed, 28 deselected in 0.62s\n"
+    },
+    {
+      "id": "lost_legacy_rate",
+      "module": "reconciler",
+      "test": "test_v1_daily",
+      "started_utc": "2026-12-27T05:08:02.765303+00:00",
+      "finished_utc": "2026-12-27T05:08:04.009158+00:00",
+      "wait_seconds": 1.2439,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_v1_daily _________________________________\n/tests/test_outputs.py:59: in test_v1_daily\n    assert_plain_dict(db.close(\"m\", D), expected)\n/tests/test_outputs.py:40: in assert_plain_dict\n    assert type(obj) is dict and obj == expected\nE   AssertionError: assert (<class 'dict'> is dict and {'day': '2026...s': 1250, ...} == {'day': '2026...s': 1250, ...}\nE    +  where <class 'dict'> = type({'day': '2026-01-30', 'difference': 0, 'fee': 8, 'gross': 1250, ...})\nE     \nE     Omitting 5 identical items, use -vv to show\nE     Differing items:\nE     {'fee': 8} != {'fee': 13}\nE     Use -v to get more diff)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v1_daily - AssertionError: assert (<...\n1 failed, 28 deselected in 0.74s\n"
+    },
+    {
+      "id": "drop_channel",
+      "module": "reconciler",
+      "test": "test_v3_suspense",
+      "started_utc": "2026-12-27T05:08:04.011718+00:00",
+      "finished_utc": "2026-12-27T05:08:05.035728+00:00",
+      "wait_seconds": 1.024,
+      "status": "killed",
+      "exit_code": 1,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_v3_suspense _______________________________\n/tests/test_outputs.py:157: in test_v3_suspense\n    assert cid > 0 and case == dict(id=cid, merchant=\"m\", channel=case[\"channel\"],\nE   AssertionError: assert (2 > 0 and {'amount': 11... 'id': 2, ...} == {'amount': 10... 'id': 2, ...}\nE     \nE     Omitting 7 identical items, use -vv to show\nE     Differing items:\nE     {'amount': 1100} != {'amount': 100}\nE     {'remaining': 1100} != {'remaining': 100}\nE     Use -v to get more diff)\n=========================== short test summary info ============================\nFAILED ../../tests/test_outputs.py::test_v3_suspense - AssertionError: assert...\n1 failed, 28 deselected in 0.61s\n"
+    }
+  ]
+}

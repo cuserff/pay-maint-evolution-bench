@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.lock
+!workspace/
+!workspace/*.py
+**/__pycache__
+**/.pytest_cache
+**/*.db*
+**/*.sqlite*
+**/.env*

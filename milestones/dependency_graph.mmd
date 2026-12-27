@@ -1,0 +1,10 @@
+flowchart TD
+    M1["M1 · V1 UTC T+1, WAL, HTTP regression"]
+    M2["M2 · Local calendar, DST and posting ownership"]
+    M3["M3 · Idempotent ingestion, suspense, writeoff and red ink"]
+    M4["M4 · Monthly marginal tiers and immutable replay"]
+    M5["M5 · End-to-end oracle, mutation and anti-cheat"]
+    M1 -->|persistent merchant profile| M2
+    M2 -->|business day and settlement key| M3
+    M3 -->|historical gross and adjusted receipts| M4
+    M4 -->|all versions, same database| M5
